@@ -59,7 +59,7 @@ data object NullCell : Cell {
     override fun toString() = "null"
     override fun compareTo(other: Cell): Int {
         if (other is NullCell) return 0
-        return super.compareTo(other)
+        return 1 // There is no real way to conway "NOT EQUAL" currently
     }
 }
 

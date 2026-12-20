@@ -1,0 +1,46 @@
+queries:
+  - query: "select * from ce3_fibers"
+    expected: |
+      id        | state     | scheduler                                 | thread       | thread_id | thread_state  | canceled | finalizing | outcome  
+      728200e08 | SUSPENDED | cats.effect.unsafe.WorkStealingThreadPool | -            | -         | -             | false    | false      | -        
+      728411280 | SUSPENDED | cats.effect.unsafe.WorkStealingThreadPool | -            | -         | -             | false    | false      | -        
+      7284133e0 | SUSPENDED | cats.effect.unsafe.WorkStealingThreadPool | -            | -         | -             | false    | false      | -        
+      728417da8 | SUSPENDED | cats.effect.unsafe.WorkStealingThreadPool | -            | -         | -             | false    | false      | -        
+      728418aa8 | RUNNING   | cats.effect.unsafe.WorkStealingThreadPool | io-compute-8 | 728b75990 | RUNNABLE      | false    | false      | -        
+      72841a5a0 | SUSPENDED | cats.effect.unsafe.WorkStealingThreadPool | -            | -         | -             | true     | true       | -        
+      728611870 | RUNNING   | cats.effect.unsafe.WorkStealingThreadPool | main         | 728a00960 | TIMED_WAITING | false    | false      | -        
+      728612020 | FINISHED  | -                                         | -            | -         | -             | false    | false      | SUCCEEDED
+      7286193e8 | FINISHED  | -                                         | -            | -         | -             | false    | false      | ERRORED  
+      72861d580 | FINISHED  | -                                         | -            | -         | -             | true     | false      | CANCELED 
+  - query: "select id, thread, thread_id, thread_state from ce3_fibers where is_running()"
+    expected: |
+      id        | thread       | thread_id | thread_state 
+      728418aa8 | io-compute-8 | 728b75990 | RUNNABLE     
+      728611870 | main         | 728a00960 | TIMED_WAITING
+  - query: "select id, outcome from ce3_fibers where is_finished()"
+    expected: |
+      id        | outcome  
+      728612020 | SUCCEEDED
+      7286193e8 | ERRORED  
+      72861d580 | CANCELED 
+  - query: "select * from ce3_fibers where outcome='CANCELED'"
+    expected: |
+      id        | state    | scheduler | thread | thread_id | thread_state | canceled | finalizing | outcome 
+      72861d580 | FINISHED | -         | -      | -         | -            | true     | false      | CANCELED
+  - query: "select id, canceled, finalizing from ce3_fibers where is_finalizing()"
+    expected: |
+      id        | canceled | finalizing
+      72841a5a0 | true     | true      
+  - query: "select id, canceled, finalizing from ce3_fibers where is_canceled()"
+    expected: |
+      id        | canceled | finalizing
+      72841a5a0 | true     | true      
+      72861d580 | true     | false     
+  - query: "select id from ce3_fibers where is_suspended()"
+    expected: |
+      id       
+      728200e08
+      728411280
+      7284133e0
+      728417da8
+      72841a5a0

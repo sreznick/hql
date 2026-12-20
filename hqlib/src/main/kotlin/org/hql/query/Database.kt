@@ -3,6 +3,7 @@ package org.hql.query
 import org.hql.hprof.heap.Heap
 import org.hql.query.ast.DataSource
 import org.hql.query.ast.QueryAST
+import org.hql.query.tables.CE3FiberTable
 import org.hql.query.tables.CoroutineTable
 import org.hql.query.tables.ThreadTable
 import org.hql.query.tables.ClassTable
@@ -15,6 +16,7 @@ class Database(val heap: Heap) {
         when (name) {
             "coroutines" -> CoroutineTable(heap)
             "threads" -> ThreadTable(heap)
+            "ce3_fibers" -> CE3FiberTable(heap)
             else -> ClassTable(heap.getClassByName(name))
         }
     }
