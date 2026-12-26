@@ -13,6 +13,8 @@ import org.hql.hprof.reader.threads.ThreadHeapSearcher
  */
 class ThreadTable(heap: Heap) : Table() {
 
+    override val name = "threads"
+
     override val baseColumns: List<String> = DEFAULT_COLUMNS
 
     override val rows: List<ThreadRow> = ThreadHeapSearcher(heap).findAll()
