@@ -7,3 +7,16 @@ build
 # Ignore scala build artifacts
 .bsp
 .scala-build
+
+# added automatically by ya tool
+.aisuite/preset_installations.json
+.aisuite/managed_artifacts.json
+.aisuite/setup.lock
+.aisuite/setup_log.jsonl
+.aisuite/setup_state.json
+.opencode
+opencode.json
+opencode.jsonc
+.claude
+.codex
+.agents/
