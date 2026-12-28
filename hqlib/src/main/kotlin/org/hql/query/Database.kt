@@ -6,15 +6,20 @@ import org.hql.query.ast.QueryAST
 import org.hql.query.tables.CoroutineTable
 import org.hql.query.tables.ThreadTable
 import org.hql.query.tables.ClassTable
+import org.hql.query.tables.FutureDependencyTable
+import org.hql.query.tables.FutureTable
 import org.hql.query.tables.Table
 
 class Database(val heap: Heap) {
+    private val futureGraph by lazy { heap.buildFutureGraph() }
     val tables = hashMapOf<String, Table>()
 
     fun getTable(name: String): Table = tables.getOrPut(name) {
         when (name) {
             "coroutines" -> CoroutineTable(heap)
             "threads" -> ThreadTable(heap)
+            "futures" -> FutureTable(futureGraph)
+            "future_dependencies" -> FutureDependencyTable(futureGraph)
             else -> ClassTable(heap.getClassByName(name))
         }
     }
