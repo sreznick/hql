@@ -3,6 +3,7 @@ package org.hql.hprof.heap
 import org.hql.ClassNotFoundException
 import org.hql.hprof.heap.instances.Instance
 import org.hql.hprof.reader.Hprof
+import org.hql.hprof.reader.futures.FutureHeapSearcher
 
 class Heap(private val hprof: Hprof) {
     private val classes = hprof.classes.map { (id, value) ->
@@ -15,6 +16,8 @@ class Heap(private val hprof: Hprof) {
     }
 
     fun findClassByName(name: String): Class? = classes[name]
+
+    internal fun buildFutureGraph() = FutureHeapSearcher(hprof).build()
 
     // ids of the Thread instances flagged as live threads (one per [ROOT THREAD OBJECT] root)
     val threadObjectIds: List<Identifier>
