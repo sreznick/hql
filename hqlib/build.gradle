@@ -53,3 +53,14 @@ test {
     maxHeapSize = "2g"
     forkEvery = 1
 }
+
+tasks.register('unitTest', Test) {
+    description = 'Runs tests without the live heap-dump polygon.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    exclude 'org/hql/polygon/**'
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    forkEvery = 1
+}
